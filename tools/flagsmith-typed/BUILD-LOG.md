@@ -28,7 +28,7 @@ promise ("the editor and CI check every string against the real list").
 | + | Fail instead of skipping when Flagsmith is unreachable (`--offline` to skip on purpose) | ✅ |
 | + | `typecheck` = `flags:check && tsc` | ✅ |
 | + | ESLint rule: literal names only | ✅ |
-| + | GitHub CI job (`tsc`, lint, tests; no Flagsmith needed) | ✅ written and run locally; **not run on GitHub** (nothing pushed) |
+| + | GitHub CI job (`tsc`, lint, tests; no Flagsmith needed) | ✅ first GitHub run failed on Node 24 (test glob); fixed, see step 8b |
 
 ## Step 1: Scaffold
 
@@ -199,7 +199,21 @@ lint: ok
 test: tests 32, pass 32, fail 0
 CI-sim exit=0
 ```
-**Not verified:** the job on GitHub itself. Nothing has been committed or pushed.
+**First run on GitHub failed** (run 46066361052, commit `b3471ff`). Every step passed except the offline tests:
+```
+> node --test tools/flagsmith-typed/test/
+Error: Cannot find module '/home/runner/work/FlagSmith/FlagSmith/tools/flagsmith-typed/test'
+Node.js v24.22.3
+```
+- **Cause:** GitHub's Node 24 treats `node --test <folder>` as a single file to run; the local Node 26 searches
+  the folder for tests. The local CI simulation ran on Node 26, so it missed this. Lesson: simulate CI on the
+  same Node version CI uses.
+- **Reproduced** locally with Node 24.22.3 (`npx node@24 --test tools/flagsmith-typed/test/`) and got the same
+  error.
+- **Fix:** the `test` script now uses a quoted pattern, `node --test "tools/flagsmith-typed/test/*.test.mjs"`,
+  which Node expands itself. Verified with 32/32 passing on both Node 26 and Node 24.22.3.
+- **Remaining warning** (not a failure): "Node.js 20 is deprecated" for `actions/checkout@v4` and
+  `actions/setup-node@v4`. GitHub already runs them on Node 24; upgrading to v5 or later removes the warning.
 
 ## Step 9: Documentation
 

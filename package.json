@@ -9,7 +9,7 @@
     "typecheck": "npm run flags:check && npm run typecheck:tsc",
     "typecheck:tsc": "tsc -p demo",
     "lint": "eslint demo",
-    "test": "node --test tools/flagsmith-typed/test/",
+    "test": "node --test \"tools/flagsmith-typed/test/*.test.mjs\"",
     "acceptance": "node tools/flagsmith-typed/acceptance/run.mjs",
     "flags:check:all-envs": "node tools/flagsmith-typed/src/cli.mjs generate --out demo --check -e jwcKPPmQVyrYyYUQcrHss5 -e CnPZiSu2pma9Q7dfwrR5Vp",
     "hooks:install": "git config core.hooksPath .githooks"
