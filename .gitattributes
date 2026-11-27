@@ -1,0 +1,2 @@
+# Keep LF everywhere: flags:check compares generated files byte for byte, and .githooks/* are shell scripts.
+* text=auto eol=lf

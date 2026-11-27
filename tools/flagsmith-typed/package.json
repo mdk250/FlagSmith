@@ -1,0 +1,12 @@
+{
+  "name": "flagsmith-typed",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Typed experiment flags for Flagsmith: generator, runtime guards, ESLint rule.",
+  "bin": { "flagsmith-typed": "./src/cli.mjs" },
+  "exports": {
+    "./guards": "./src/guards.mjs",
+    "./eslint": "./src/eslint-plugin.mjs"
+  }
+}

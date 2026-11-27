@@ -1,0 +1,25 @@
+#!/bin/sh
+# Blocks a commit when flag/event names in the code don't match Flagsmith.
+# Enable once per clone:  git config core.hooksPath .githooks
+# Skip the Flagsmith comparison on purpose (e.g. Flagsmith not running):
+#   FLAGSMITH_TYPED_OFFLINE=1 git commit ...
+# The type check and lint always run.
+set -e
+cd "$(git rev-parse --show-toplevel)"
+
+# Load the local CLI credentials if they exist and aren't loaded yet (never printed).
+if [ -z "$FLAGSMITH_API_KEY_localhost_8000" ] && [ -f flagsmith/flagsmith.env ]; then
+  . ./flagsmith/flagsmith.env
+fi
+
+if [ "$FLAGSMITH_TYPED_OFFLINE" = "1" ]; then
+  npm run --silent flags:check -- --offline
+else
+  npm run --silent flags:check || {
+    echo "pre-commit: flag check failed (see above). Fix it, or FLAGSMITH_TYPED_OFFLINE=1 to skip the Flagsmith comparison on purpose." >&2
+    exit 1
+  }
+fi
+npm run --silent typecheck:tsc
+npm run --silent lint
+echo "pre-commit: flags, types and lint OK"

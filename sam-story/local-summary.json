@@ -1,0 +1,127 @@
+{
+  "scenarios": {
+    "sam1": {
+      "env": "Sam 1 - flag name typo",
+      "envKey": "mp5cgpccYmYvBA3t65gWjh",
+      "note": "run 1, 20 concurrent, 400/400 users completed",
+      "usersAttempted": 400,
+      "failedToLoad": {},
+      "flagFoundByCode": {
+        "true": 400
+      },
+      "assigned": {
+        "control": 188,
+        "buy_now": 212
+      },
+      "shown": {
+        "Proceed to checkout": 400
+      },
+      "conversionsSent": 73,
+      "byAssignedVariant": {
+        "control": {
+          "users": 188,
+          "converted": 36,
+          "sawBuyNow": 0
+        },
+        "buy_now": {
+          "users": 212,
+          "converted": 37,
+          "sawBuyNow": 0
+        }
+      }
+    },
+    "sam2": {
+      "env": "Sam 2 - event name typo",
+      "envKey": "QWEGfRshR5eKxYAZ4xB5UC",
+      "note": "run 1, 20 concurrent, 400/400 users completed",
+      "usersAttempted": 400,
+      "failedToLoad": {},
+      "flagFoundByCode": {
+        "true": 400
+      },
+      "assigned": {
+        "control": 205,
+        "buy_now": 195
+      },
+      "shown": {
+        "Proceed to checkout": 205,
+        "Buy now": 195
+      },
+      "conversionsSent": 95,
+      "byAssignedVariant": {
+        "control": {
+          "users": 205,
+          "converted": 34,
+          "sawBuyNow": 0
+        },
+        "buy_now": {
+          "users": 195,
+          "converted": 61,
+          "sawBuyNow": 195
+        }
+      }
+    },
+    "sam3": {
+      "env": "Sam 3 - variant value typo",
+      "envKey": "A65eGKBFnm3YqjmJCcJkua",
+      "note": "run 1, 20 concurrent, 400/400 users completed",
+      "usersAttempted": 400,
+      "failedToLoad": {},
+      "flagFoundByCode": {
+        "true": 400
+      },
+      "assigned": {
+        "control": 209,
+        "buy_now": 191
+      },
+      "shown": {
+        "Proceed to checkout": 400
+      },
+      "conversionsSent": 73,
+      "byAssignedVariant": {
+        "control": {
+          "users": 209,
+          "converted": 29,
+          "sawBuyNow": 0
+        },
+        "buy_now": {
+          "users": 191,
+          "converted": 44,
+          "sawBuyNow": 0
+        }
+      }
+    },
+    "sam4": {
+      "env": "Sam 4 - correct code",
+      "envKey": "3e3iCVV2M3ze53o2H73xDs",
+      "run": "mwzevqh1",
+      "at": "2026-11-27T20:06:27.480Z",
+      "usersAttempted": 400,
+      "failedToLoad": {},
+      "flagFoundByCode": {
+        "true": 400
+      },
+      "assigned": {
+        "buy_now": 201,
+        "control": 199
+      },
+      "shown": {
+        "Buy now": 201,
+        "Proceed to checkout": 199
+      },
+      "conversionsSent": 99,
+      "byAssignedVariant": {
+        "buy_now": {
+          "users": 201,
+          "converted": 62,
+          "sawBuyNow": 201
+        },
+        "control": {
+          "users": 199,
+          "converted": 37,
+          "sawBuyNow": 0
+        }
+      }
+    }
+  }
+}

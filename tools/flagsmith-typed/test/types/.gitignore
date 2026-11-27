@@ -1,0 +1,4 @@
+# written by types.test.mjs from test/fixtures/sam4.json
+flagsmith.gen.d.ts
+flagsmith.gen.js
+broken/

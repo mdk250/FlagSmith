@@ -1,0 +1,14 @@
+{
+  "name": "sam-story",
+  "private": true,
+  "type": "module",
+  "description": "Reproduces the 'Sam' typo story against a local Flagsmith instance.",
+  "scripts": {
+    "setup": "node setup.mjs",
+    "simulate": "node simulate.mjs",
+    "results": "node results.mjs",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": { "@flagsmith/flagsmith": "12.5.0" },
+  "devDependencies": { "typescript": "5.9.3" }
+}
