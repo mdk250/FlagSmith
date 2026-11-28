@@ -1,8 +1,8 @@
 // Creates one environment per scenario, connects it to the Flagsmith database,
 // and creates Sam's metric + experiment in each. Idempotent: reuses what exists.
 // The flag itself (project-level) is created beforehand with the CLI:
-//   flagsmith feature create checkout_button_copy --value control --enabled
-//   flagsmith feature variant add checkout_button_copy --value buy_now --key buy_now --weight 0
+//   flagsmith feature create checkout_button --value control --enabled
+//   flagsmith feature variant add checkout_button --value buy_now --key buy_now --weight 0
 import { api, list, FLAG, VARIANT, EVENT, SCENARIOS, loadState, saveState } from './lib.mjs';
 
 const PROJECT = 1;

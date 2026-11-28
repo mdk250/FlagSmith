@@ -8,7 +8,7 @@ import { loadState, SCENARIOS } from './lib.mjs';
 
 const N = Number(process.argv[2] ?? 400);
 const ONLY = process.argv.slice(3);
-const BATCH = 5;            // concurrent users; 20 stalled the local server on a cold burst
+const BATCH = 5;            // concurrent users, to keep the load on the local server low
 const STEP_TIMEOUT = 15000; // a user whose init/identify takes longer is counted as "failed to load"
 
 function withTimeout(name, p) {
@@ -23,14 +23,14 @@ function rng(seed) { return () => ((seed = (seed * 1664525 + 1013904223) >>> 0) 
 
 // Sam's code, one version per scenario. This is the "app code" under test.
 const SAM_CODE = {
-  // Typo 1: flag name is missing "_copy" (checkout_button exists, but is not in this env's experiment)
-  sam1: (fs) => ({ flag: fs.getExperimentFlag('checkout_button'), event: 'checkout_completed', match: 'buy_now' }),
+  // Typo 1: flag name with a hyphen instead of an underscore (no flag has that name)
+  sam1: (fs) => ({ flag: fs.getExperimentFlag('checkout-button'), event: 'checkout_completed', match: 'buy_now' }),
   // Typo 2: event name camelCase instead of snake_case
-  sam2: (fs) => ({ flag: fs.getExperimentFlag('checkout_button_copy'), event: 'checkoutCompleted', match: 'buy_now' }),
+  sam2: (fs) => ({ flag: fs.getExperimentFlag('checkout_button'), event: 'checkoutCompleted', match: 'buy_now' }),
   // Typo 3: variant value with a hyphen instead of an underscore
-  sam3: (fs) => ({ flag: fs.getExperimentFlag('checkout_button_copy'), event: 'checkout_completed', match: 'buy-now' }),
+  sam3: (fs) => ({ flag: fs.getExperimentFlag('checkout_button'), event: 'checkout_completed', match: 'buy-now' }),
   // Correct code (what typed flags force you to write)
-  sam4: (fs) => ({ flag: fs.getExperimentFlag('checkout_button_copy'), event: 'checkout_completed', match: 'buy_now' }),
+  sam4: (fs) => ({ flag: fs.getExperimentFlag('checkout_button'), event: 'checkout_completed', match: 'buy_now' }),
 };
 
 async function runUser(s, envKey, i, rand) {
@@ -49,7 +49,7 @@ async function runUser(s, envKey, i, rand) {
   }
 
   // Harness only: the variant Flagsmith really assigned (getAllFlags records no exposure).
-  const assigned = fs.getAllFlags().checkout_button_copy?.value ?? '(none)';
+  const assigned = fs.getAllFlags().checkout_button?.value ?? '(none)';
 
   const { flag, event, match } = SAM_CODE[s.id](fs);
   const shown = flag?.value === match ? 'Buy now' : 'Proceed to checkout';

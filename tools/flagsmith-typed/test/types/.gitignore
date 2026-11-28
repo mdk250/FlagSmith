@@ -1,4 +1,6 @@
-# written by types.test.mjs from test/fixtures/sam4.json
+# written by types.test.mjs from test/fixtures/sam4.json and two-flags.json
 flagsmith.gen.d.ts
 flagsmith.gen.js
 broken/
+collision/flagsmith.gen.d.ts
+collision/flagsmith.gen.js

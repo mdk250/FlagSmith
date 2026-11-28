@@ -13,7 +13,7 @@ const literalNames = {
     docs: { description: 'Require literal flag and event names in Flagsmith experiment calls' },
     schema: [],
     messages: {
-      literal: "{{method}}() needs a literal name (e.g. {{method}}('checkout_button_copy')) so it can be checked against Flagsmith. A name built at runtime is not type-checked.",
+      literal: "{{method}}() needs a literal name (e.g. {{method}}('checkout_button')) so it can be checked against Flagsmith. A name built at runtime is not type-checked.",
       missing: '{{method}}() is called without a name.',
     },
   },

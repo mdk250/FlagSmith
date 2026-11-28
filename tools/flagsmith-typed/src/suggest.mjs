@@ -27,7 +27,7 @@ export function suggest(input, candidates) {
     const k = canonical(cand);
     let score;
     if (k === c) score = 0;                                   // only separators/case differ
-    else if (k.startsWith(c) || c.startsWith(k)) score = 1;    // e.g. checkout_button -> checkout_button_copy
+    else if (k.startsWith(c) || c.startsWith(k)) score = 1;    // e.g. checkout_buttons -> checkout_button
     else {
       const d = levenshtein(c, k);
       score = d <= Math.max(2, Math.floor(k.length / 4)) ? 1 + d : Infinity;

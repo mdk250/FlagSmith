@@ -17,7 +17,7 @@ const { envKey, env } = JSON.parse(readFileSync(here('./state.json'), 'utf8'));
 const API = process.env.FLAGSMITH_API_URL ?? 'http://localhost:8000';
 
 const EXPECTED = {
-  sam1: { title: 'Sam 1: flag name typo', tsc: 'error', guard: /'checkout_button' has no active experiment.*Did you mean 'checkout_button_copy'\?/ },
+  sam1: { title: 'Sam 1: flag name typo', tsc: 'error', guard: /'checkout-button' is not a flag in this project\. Did you mean 'checkout_button'\?/ },
   sam2: { title: 'Sam 2: event name typo', tsc: 'error', guard: /Event 'checkoutCompleted' matches no experiment metric.*Did you mean 'checkout_completed'\?/ },
   sam3: { title: 'Sam 3: variant value typo', tsc: 'error', guard: null },
   sam4: { title: 'Sam 4: correct code', tsc: 'ok', guard: null },

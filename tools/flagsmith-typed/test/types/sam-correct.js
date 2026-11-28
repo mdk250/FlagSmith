@@ -3,7 +3,7 @@
 import { flagsmith, manifest, withExperimentGuards } from './flagsmith.gen.js';
 
 const fs = withExperimentGuards(flagsmith, manifest);
-const flag = fs.getExperimentFlag('checkout_button_copy');
+const flag = fs.getExperimentFlag('checkout_button');
 /** @type {'Buy now' | 'Proceed to checkout'} */
 const label = flag?.value === 'buy_now' ? 'Buy now' : 'Proceed to checkout';
 const enrolled = flag?.experiment?.inExperiment;

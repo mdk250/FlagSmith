@@ -1,5 +1,5 @@
 // Creates the "Typed acceptance" environment (once): warehouse connection, the checkout_completed
-// metric and a running experiment on checkout_button_copy. Kept separate from sam-story's
+// metric and a running experiment on checkout_button. Kept separate from sam-story's
 // environments so the acceptance run never adds data to the Sam experiments.
 // Writes acceptance/state.json. Requires the CLI credentials (source flagsmith/flagsmith.env).
 import { writeFileSync } from 'node:fs';
@@ -9,7 +9,7 @@ const API = resolveApiUrl();
 const KEY = resolveApiKey(API);
 const PROJECT = 1;
 const ENV_NAME = 'Typed acceptance';
-const FLAG = 'checkout_button_copy';
+const FLAG = 'checkout_button';
 
 async function call(method, path, body) {
   const res = await fetch(`${API}/${path}`, {

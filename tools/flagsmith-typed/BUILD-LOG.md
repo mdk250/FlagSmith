@@ -1,17 +1,16 @@
 # Build log: flagsmith-typed
 
-Built 2026-11-27 against a local Flagsmith 2.295.2 (Docker), `@flagsmith/flagsmith` 12.5.0, TypeScript 5.9.3,
-ESLint 10.14.0 and Node 26. Each step lists what was done and how it was verified, with real output.
+Verified 2026-11-28 against a local Flagsmith 2.295.2 (Docker), `@flagsmith/flagsmith` 12.5.0, TypeScript 5.9.3,
+ESLint 10.14.0, Node 26 locally and Node 24 in CI. Each step lists what was done and how it was verified, with real
+output.
 
-**Constraint:** `sam-story/` stays exactly as it was, so the original test can be reproduced.
-- Before starting, the SHA-256 of all 16 files in `sam-story/` (excluding `node_modules`) was recorded. At the
-  end all 16 matched (step 10).
-- The acceptance test uses its own environment, so no data was added to the Sam experiments.
+The project has one flag, `checkout_button` (default `control`, variant `buy_now`), and the metric
+`checkout_completed`. The acceptance test uses its own environment, "Typed acceptance", so it never adds data to the
+Sam experiments in `sam-story/`.
 
 ## The plan
 
-The plan as agreed: 9 steps, plus 5 additions that close the gaps found when comparing the plan with the original
-promise ("the editor and CI check every string against the real list").
+The plan: 9 steps, plus 5 additions that make sure "the editor and CI check every string against the real list".
 
 | # | Step | Status |
 |---|---|---|
@@ -19,7 +18,7 @@ promise ("the editor and CI check every string against the real list").
 | 2 | Generator: pagination, value types, deterministic output, per-environment rule, `--check` | ✅ |
 | 3 | Typed SDK through generated `.d.ts` (no SDK fork) | ✅ |
 | 4 | Runtime guards (development only) | ✅ |
-| 5 | Offline tests | ✅ 32 tests |
+| 5 | Offline tests | ✅ 33 tests |
 | 6 | End-to-end acceptance test on the local instance | ✅ |
 | 7 | Use it in the demo | ✅ (not clicked through in a browser) |
 | 8 | Local workflow: npm scripts and pre-commit hook | ✅ |
@@ -28,7 +27,7 @@ promise ("the editor and CI check every string against the real list").
 | + | Fail instead of skipping when Flagsmith is unreachable (`--offline` to skip on purpose) | ✅ |
 | + | `typecheck` = `flags:check && tsc` | ✅ |
 | + | ESLint rule: literal names only | ✅ |
-| + | GitHub CI job (`tsc`, lint, tests; no Flagsmith needed) | ✅ first GitHub run failed on Node 24 (test glob); fixed, see step 8b |
+| + | GitHub CI job (`tsc`, lint, tests; no Flagsmith needed) | ✅ green on GitHub |
 
 ## Step 1: Scaffold
 
@@ -40,9 +39,9 @@ promise ("the editor and CI check every string against the real list").
 
 Verified:
 ```
-added 81 packages in 7s
 Version 5.9.3
 v10.14.0
+v26.11.1
 ```
 
 ## Step 2: Generator
@@ -56,14 +55,18 @@ v10.14.0
   - `render.mjs`: deterministic output
   - `cli.mjs`: `generate`, `--check` and `--offline`
 - **Per-environment rule**: only flags with an active experiment in the environment can be passed to
-  `getExperimentFlag`. Other flags are typed by their type only, so `checkout_button` became `string` in the Sam
-  4 environment. The prototype wrongly gave it literal values.
+  `getExperimentFlag`. Other flags are typed by their type only.
 
-Verified against the "Sam 4" environment, in a scratch folder:
+Verified against the "Sam 4 - correct code" environment, in a scratch folder:
 ```
-flagsmith-typed: wrote flagsmith.gen.d.ts, flagsmith.gen.js ... from "Sam 4 - correct code"
-  experiment flags: checkout_button_copy
+flagsmith-typed: wrote flagsmith.gen.d.ts, flagsmith.gen.js to <scratch> from "Sam 4 - correct code"
+  experiment flags: checkout_button
   events:           checkout_completed
+export interface FlagValues {
+  "checkout_button": "buy_now" | "control";
+}
+export type ExperimentFlagName = "checkout_button";
+export type EventName = "checkout_completed";
 (second run) flagsmith.gen.d.ts: OK   flagsmith.gen.js: OK      <- identical bytes
 --check: flagsmith-typed: types are up to date with "Sam 4 - correct code".   exit=0
 ```
@@ -84,40 +87,44 @@ flagsmith-typed: wrote flagsmith.gen.d.ts, flagsmith.gen.js ... from "Sam 4 - co
 
 ## Step 5: Offline tests
 
-- `test/record-fixtures.mjs` recorded read-only API responses for Sam 4, Development and Production into
-  `test/fixtures/`.
-- Tests cover:
+- **Fixtures:**
+  - `test/record-fixtures.mjs` recorded read-only API responses for "Sam 4 - correct code", Development and
+    Production into `test/fixtures/`.
+  - `two-flags.json` is **hand-written**: the Sam 4 data plus a second flag, `checkout_buttons`, with no
+    experiment. It's needed to test a typo that matches *another* real flag.
+- **Tests cover**:
   - the generator: value types, archived flags, completed experiments, multiple environments, determinism,
     pagination
   - the guards: every warning, warn-once, and calls passing through unchanged
   - the suggestions
   - the ESLint rule, with `RuleTester`
   - the type tests
-- **Type tests use `// @ts-expect-error`** on each Sam typo, so `tsc` fails if a typo is *not* caught.
-- A second type test reproduces the prototype's mistake (every flag counted as an experiment flag) and checks
-  that the Sam 1 typo then gets through. That proves the per-environment rule is what catches it.
+- **Type tests use `// @ts-expect-error`** on each typo, so `tsc` fails if a typo is *not* caught.
+- **One test removes the per-environment rule** (every flag counted as an experiment flag) and checks that
+  `getExperimentFlag('checkout_buttons')` then gets through. That proves the rule is what catches it.
 
 Verified:
 ```
 ✔ all three Sam typos are type errors; the correct code passes
-✔ without the per-environment rule, the Sam 1 typo is NOT caught (proves the rule matters)
-ℹ tests 32   ℹ pass 32   ℹ fail 0
+✔ a typo that matches ANOTHER real flag is caught by the per-environment rule
+✔ without the per-environment rule, that typo is NOT caught (proves the rule matters)
+ℹ tests 33   ℹ pass 33   ℹ fail 0
 ```
 
 ## Step 6: End-to-end acceptance test
 
-- `acceptance/setup.mjs` created the **"Typed acceptance"** environment (`gBaMiBp2SU4Q54YudRKqHm`): a
-  warehouse connection, the `checkout_completed` metric (id 7), and a running experiment (id 7) on
-  `checkout_button_copy`.
+- `acceptance/setup.mjs` created the **"Typed acceptance"** environment (`hxYz7cAzmmDP2ijZoybRgs`): a
+  warehouse connection, the `checkout_completed` metric (id 12), and a running experiment (id 13) on
+  `checkout_button`.
 - Each scenario is one file (`acceptance/code/sam1-4.js`) that is **both** type-checked by `tsc` **and**
   executed with the guards on against the real SDK. Both columns of the table test the same code.
 
 Verified (`npm run acceptance`):
 ```
-sam1.js(5,37): error TS2345: Argument of type '"checkout_button"' is not assignable to parameter of type '"checkout_button_copy"'.
+sam1.js(5,37): error TS2345: Argument of type '"checkout-button"' is not assignable to parameter of type '"checkout_button"'.
 sam2.js(7,17): error TS2345: Argument of type '"checkoutCompleted"' is not assignable to parameter of type '"checkout_completed"'.
 sam3.js(6,17): error TS2367: This comparison appears to be unintentional because the types '"buy_now" | "control" | undefined' and '"buy-now"' have no overlap.
-sam1: [flagsmith-typed] 'checkout_button' has no active experiment in environment "Typed acceptance", so no exposure is recorded. Did you mean 'checkout_button_copy'?
+sam1: [flagsmith-typed] 'checkout-button' is not a flag in this project. Did you mean 'checkout_button'?
 sam2: [flagsmith-typed] Event 'checkoutCompleted' matches no experiment metric in environment "Typed acceptance"; it is not counted by any experiment. Did you mean 'checkout_completed'?
 sam3: (no warnings)
 sam4: (no warnings)
@@ -136,14 +143,15 @@ PASSED: every scenario matches the expected table.
 - `demo/app.js` is the same logic with `// @ts-check`. It imports from `./flagsmith.gen.js`, and the guards are
   on when the page runs on `localhost`.
 - `demo/config.d.ts` types the git-ignored `config.js`, so `tsc` works without it, for example in CI.
-- `demo/tsconfig.json` was added, and `npm run flags:gen` generated the types for Development.
+- `demo/tsconfig.json` was added, and `npm run flags:gen` generated the types from Development, which runs
+  experiment 8 on `checkout_button`.
 
 Verified:
 ```
 flags:check: types are up to date with "Development".   tsc -p demo: exit 0
 deliberate typo trackEvent('checkoutCompleted') -> demo/app.js(48,24): error TS2345 ... tsc exit=2   (then restored)
-served: app.js 200 application/javascript; flagsmith.gen.js 200 application/javascript; SDK URL 200
-node import of demo/flagsmith.gen.js -> exports: flagsmith, manifest, withExperimentGuards
+served: app.js 200 application/javascript; flagsmith.gen.js 200 application/javascript; config.js 200 application/javascript
+node import of demo/flagsmith.gen.js -> exports: flagsmith, manifest, withExperimentGuards | experimentFlags: ["checkout_button"]
 ```
 
 **Not verified:** clicking through the page in a real browser. No browser was available in this session. Open
@@ -154,10 +162,10 @@ http://localhost:5173 and check that the button and the "New visitor" switch sti
 **ESLint** (`eslint.config.js`, rule `flagsmith-typed/literal-names`):
 ```
 eslint demo: exit 0
-probe  flagsmith.getExperimentFlag(name)  ->  error ... needs a literal name ...   exit 1
+probe  flagsmith.getExperimentFlag(name)  ->  error  getExperimentFlag() needs a literal name (e.g. getExperimentFlag('checkout_button')) ...
 ```
 
-**Several environments**, Development and Production:
+**Several environments**, Development and Production (`npm run flags:check:all-envs`):
 ```
 Not valid in every environment (left out of the types):
   - event 'checkout_completed' has no metric in "Production"
@@ -169,18 +177,18 @@ were restored and `typecheck` was clean.
 
 **Unreachable, offline and no key**:
 ```
-unreachable -> "Flagsmith is not reachable at http://localhost:9 ... The check did NOT run."   exit=2
---offline   -> "check SKIPPED on purpose (--offline)."                                         exit=0
-no key      -> "No API key found for http://localhost:8000. Load the CLI credentials first"    exit=2
+unreachable -> "Flagsmith is not reachable at http://localhost:9 (fetch failed). The check did NOT run."   exit=2
+--offline   -> "check SKIPPED on purpose (--offline)."                                                    exit=0
+no key      -> "No API key found for http://localhost:8000. Load the CLI credentials first"               exit=2
 ```
 
 **Pre-commit hook** (`.githooks/pre-commit`, enabled with `npm run hooks:install`, which sets
-`core.hooksPath=.githooks`). It was run directly; no commit was made:
+`core.hooksPath=.githooks`). It was run directly:
 ```
-(a) clean code                     -> "pre-commit: flags, types and lint OK"   exit=0
-(b) typo getExperimentFlag('checkout_buton') -> app.js(39,42): error TS2345 ... hook exit=2   (app.js restored, cmp identical)
-(c) Flagsmith unreachable          -> "The check did NOT run" ... commit blocked
-(d) FLAGSMITH_TYPED_OFFLINE=1      -> "check SKIPPED on purpose" ... "flags, types and lint OK"
+(a) clean code                      -> "pre-commit: flags, types and lint OK"
+(b) typo getExperimentFlag('checkout-button') -> app.js(39,42): error TS2345 ... hook exit=2   (app.js restored, cmp identical)
+(c) Flagsmith unreachable           -> "pre-commit: flag check failed ..." hook exit=1, commit blocked
+(d) FLAGSMITH_TYPED_OFFLINE=1       -> "check SKIPPED on purpose" ... "flags, types and lint OK"
 ```
 
 ## Step 8b: GitHub CI job
@@ -189,41 +197,35 @@ no key      -> "No API key found for http://localhost:8000. Load the CLI credent
 on push and pull request. GitHub can't reach the local Flagsmith, so CI checks the code against the
 **committed** types. The comparison with Flagsmith itself happens locally (see README, "GitHub CI job").
 
-Verified by running the same steps locally under CI conditions: `demo/config.js` moved away, no API key,
-Flagsmith URL unset.
-```
-npm ci: added 81 packages
-flags:check --offline: check SKIPPED on purpose
-typecheck:tsc (no config.js present): ok
-lint: ok
-test: tests 32, pass 32, fail 0
-CI-sim exit=0
-```
-**First run on GitHub failed** (run 46066361052, commit `b3471ff`). Every step passed except the offline tests:
+**The initial CI job on GitHub failed** (Actions run 46066361052) at the offline tests:
 ```
 > node --test tools/flagsmith-typed/test/
 Error: Cannot find module '/home/runner/work/FlagSmith/FlagSmith/tools/flagsmith-typed/test'
 Node.js v24.22.3
 ```
-- **Cause:** GitHub's Node 24 treats `node --test <folder>` as a single file to run; the local Node 26 searches
-  the folder for tests. The local CI simulation ran on Node 26, so it missed this. Lesson: simulate CI on the
-  same Node version CI uses.
-- **Reproduced** locally with Node 24.22.3 (`npx node@24 --test tools/flagsmith-typed/test/`) and got the same
-  error.
-- **Fix:** the `test` script now uses a quoted pattern, `node --test "tools/flagsmith-typed/test/*.test.mjs"`,
-  which Node expands itself. Verified with 32/32 passing on both Node 26 and Node 24.22.3.
-- **Remaining warning** (not a failure): "Node.js 20 is deprecated" for `actions/checkout@v4` and
-  `actions/setup-node@v4`. GitHub already runs them on Node 24; upgrading to v5 or later removes the warning.
+- **Cause:** GitHub's Node 24 treats `node --test <folder>` as a single file to run; Node 26 searches the folder
+  for tests.
+- **Fix:** the `test` script uses a quoted pattern, `node --test "tools/flagsmith-typed/test/*.test.mjs"`, which
+  Node expands itself.
+- **Result:** the next run (46066690638) was green.
+- **Lesson:** simulate CI on the same Node version CI uses.
+
+Verified locally under CI conditions: `demo/config.js` moved away, no API key, Flagsmith URL unset, tests on
+Node 24.22.3.
+```
+npm ci: added 81 packages
+flags:check --offline: check SKIPPED on purpose
+typecheck:tsc (no config.js present): ok
+lint: ok
+test on Node 24: tests 33, pass 33, fail 0
+CI-sim exit=0
+```
+**Remaining warning** (not a failure): "Node.js 20 is deprecated" for `actions/checkout@v4` and
+`actions/setup-node@v4`. GitHub already runs them on Node 24; upgrading to v5 or later removes the warning.
 
 ## Step 9: Documentation
 
 `README.md`: setup, usage, what each layer catches, commands, the CI split, and limits. Plus this log.
-
-## Step 10: Final checks
-
-```
-sha256sum -c sam-story.sha256  ->  all 16 sam-story files identical
-```
 
 ## Open points and known limits
 
@@ -231,5 +233,5 @@ sha256sum -c sam-story.sha256  ->  all 16 sam-story files identical
 - Errors from multi-environment types say `type 'never'`, which is correct but not self-explanatory. The
   generator's "Not valid in every environment" report gives the reason.
 - The hook loads `flagsmith/flagsmith.env`, which holds an **admin** key. Read-only keys need RBAC (Enterprise).
-- **Left on the local instance:** the "Typed acceptance" environment (experiment 7, metric 7), plus a few
+- **Left on the local instance:** the "Typed acceptance" environment (experiment 13, metric 12), plus a few
   identities and events from acceptance runs in that environment.

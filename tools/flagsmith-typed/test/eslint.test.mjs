@@ -9,9 +9,9 @@ RuleTester.itOnly = RuleTester.it;
 new RuleTester({ languageOptions: { ecmaVersion: 2022, sourceType: 'module' } }).run(
   'literal-names', plugin.rules['literal-names'], {
     valid: [
-      "flagsmith.getExperimentFlag('checkout_button_copy')",
+      "flagsmith.getExperimentFlag('checkout_button')",
       "flagsmith.trackEvent('checkout_completed', { value: 1 })",
-      'fs.trackExposureEvent(`checkout_button_copy`)',
+      'fs.trackExposureEvent(`checkout_button`)',
       'other.track(name)', // not an experiment call
     ],
     invalid: [

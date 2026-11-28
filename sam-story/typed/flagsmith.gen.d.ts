@@ -2,11 +2,10 @@
 import type { IFlagsmith } from '@flagsmith/flagsmith';
 export interface FlagValues {
   checkout_button: 'control' | 'buy_now';
-  checkout_button_copy: 'control' | 'buy_now';
 }
 export type FlagName = keyof FlagValues;
 /** Flags with an active experiment in this environment. */
-export type ExperimentFlagName = 'checkout_button_copy';
+export type ExperimentFlagName = 'checkout_button';
 export type EventName = 'checkout_completed';
 type Base = IFlagsmith<FlagName>;
 export interface TypedFlagsmith extends Omit<Base, 'getExperimentFlag' | 'trackEvent' | 'trackExposureEvent'> {

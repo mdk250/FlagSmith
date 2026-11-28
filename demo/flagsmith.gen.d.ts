@@ -5,7 +5,6 @@ import type { IFlagsmith } from '@flagsmith/flagsmith';
 /** Every flag in the project and the values code may compare against. */
 export interface FlagValues {
   "checkout_button": "buy_now" | "control";
-  "checkout_button_copy": string;
 }
 export type FlagName = keyof FlagValues;
 /** Flags with an active experiment in every generated environment: the only valid getExperimentFlag() names. */

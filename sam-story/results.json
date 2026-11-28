@@ -1,14 +1,14 @@
 {
   "sam1": {
     "env": "Sam 1 - flag name typo",
-    "experiment": 2,
-    "as_of": "2026-11-27T20:07:08.590148Z",
+    "experiment": 9,
+    "as_of": "2026-11-28T14:02:02.715399Z",
     "payload": {
       "metrics": [
         {
           "variants": {},
           "inference": {},
-          "metric_id": 2,
+          "metric_id": 8,
           "conversions_timeseries": {
             "points": [],
             "granularity": "hour"
@@ -24,19 +24,19 @@
   },
   "sam2": {
     "env": "Sam 2 - event name typo",
-    "experiment": 3,
-    "as_of": "2026-11-27T20:07:09.108725Z",
+    "experiment": 10,
+    "as_of": "2026-11-28T14:02:03.444579Z",
     "payload": {
       "metrics": [
         {
           "variants": {
             "buy_now": {
-              "n": 195,
+              "n": 209,
               "sum": 0,
               "sum_squares": 0
             },
             "control": {
-              "n": 205,
+              "n": 191,
               "sum": 0,
               "sum_squares": 0
             }
@@ -44,7 +44,7 @@
           "inference": {
             "buy_now": null
           },
-          "metric_id": 3,
+          "metric_id": 9,
           "conversions_timeseries": {
             "points": [],
             "granularity": "hour"
@@ -55,17 +55,10 @@
       "exposures_timeseries": {
         "points": [
           {
-            "bucket": "2026-11-27T19:00:00+00:00",
+            "bucket": "2026-11-28T14:00:00+00:00",
             "new_identities": {
-              "buy_now": 64,
-              "control": 89
-            }
-          },
-          {
-            "bucket": "2026-11-27T20:00:00+00:00",
-            "new_identities": {
-              "buy_now": 131,
-              "control": 116
+              "buy_now": 209,
+              "control": 191
             }
           }
         ],
@@ -75,39 +68,39 @@
   },
   "sam3": {
     "env": "Sam 3 - variant value typo",
-    "experiment": 4,
-    "as_of": "2026-11-27T20:07:09.536021Z",
+    "experiment": 11,
+    "as_of": "2026-11-28T14:02:04.066106Z",
     "payload": {
       "metrics": [
         {
           "variants": {
             "buy_now": {
-              "n": 191,
-              "sum": 44,
-              "sum_squares": 44
+              "n": 183,
+              "sum": 28,
+              "sum_squares": 28
             },
             "control": {
-              "n": 209,
-              "sum": 29,
-              "sum_squares": 29
+              "n": 217,
+              "sum": 45,
+              "sum_squares": 45
             }
           },
           "inference": {
             "buy_now": {
-              "lift": 0.6602274778840945,
-              "ci_low": -0.04839910340660336,
-              "ci_high": 1.3688540591747924,
-              "chance_to_win": 0.966082301929045
+              "lift": -0.2621736490588949,
+              "ci_low": -0.5793688714568501,
+              "ci_high": 0.05502157333906027,
+              "chance_to_win": 0.052617950199533414
             }
           },
-          "metric_id": 4,
+          "metric_id": 10,
           "conversions_timeseries": {
             "points": [
               {
-                "bucket": "2026-11-27T20:00:00+00:00",
+                "bucket": "2026-11-28T14:00:00+00:00",
                 "converted_identities": {
-                  "buy_now": 44,
-                  "control": 29
+                  "buy_now": 28,
+                  "control": 45
                 }
               }
             ],
@@ -119,10 +112,10 @@
       "exposures_timeseries": {
         "points": [
           {
-            "bucket": "2026-11-27T20:00:00+00:00",
+            "bucket": "2026-11-28T14:00:00+00:00",
             "new_identities": {
-              "buy_now": 191,
-              "control": 209
+              "buy_now": 183,
+              "control": 217
             }
           }
         ],
@@ -132,38 +125,38 @@
   },
   "sam4": {
     "env": "Sam 4 - correct code",
-    "experiment": 6,
-    "as_of": "2026-11-27T20:07:09.783103Z",
+    "experiment": 12,
+    "as_of": "2026-11-28T14:02:04.861362Z",
     "payload": {
       "metrics": [
         {
           "variants": {
             "buy_now": {
-              "n": 201,
-              "sum": 62,
-              "sum_squares": 62
+              "n": 190,
+              "sum": 56,
+              "sum_squares": 56
             },
             "control": {
-              "n": 199,
+              "n": 210,
               "sum": 37,
               "sum_squares": 37
             }
           },
           "inference": {
             "buy_now": {
-              "lift": 0.6590022858679574,
-              "ci_low": 0.06544155076949687,
-              "ci_high": 1.2525630209664178,
-              "chance_to_win": 0.9852244221545289
+              "lift": 0.6728307254623042,
+              "ci_low": 0.05916163275327657,
+              "ci_high": 1.2864998181713316,
+              "chance_to_win": 0.9841795128525856
             }
           },
-          "metric_id": 6,
+          "metric_id": 11,
           "conversions_timeseries": {
             "points": [
               {
-                "bucket": "2026-11-27T20:00:00+00:00",
+                "bucket": "2026-11-28T14:00:00+00:00",
                 "converted_identities": {
-                  "buy_now": 62,
+                  "buy_now": 56,
                   "control": 37
                 }
               }
@@ -176,10 +169,10 @@
       "exposures_timeseries": {
         "points": [
           {
-            "bucket": "2026-11-27T20:00:00+00:00",
+            "bucket": "2026-11-28T14:00:00+00:00",
             "new_identities": {
-              "buy_now": 201,
-              "control": 199
+              "buy_now": 190,
+              "control": 210
             }
           }
         ],

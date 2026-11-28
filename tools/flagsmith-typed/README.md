@@ -65,8 +65,8 @@ CLI: `node tools/flagsmith-typed/src/cli.mjs generate [--environment <key>]... [
 ## How the generator decides what's valid
 
 - **`ExperimentFlagName`** lists only flags with a created, running or paused experiment **in the chosen
-  environment**. A typo that matches *another* real flag is common (`checkout_button` next to
-  `checkout_button_copy`). Without this rule it passes; `npm test` proves it.
+  environment**. A typo that matches *another* real flag is common (`checkout_buttons` next to
+  `checkout_button`). Without this rule it passes; `npm test` proves it.
 - **`FlagValues`**: experiment flags get exactly their values (control plus the variant values). Other flags
   get only their type, because their value can be edited per environment.
 - **`EventName`** lists the event names of the environment's experiment metrics.

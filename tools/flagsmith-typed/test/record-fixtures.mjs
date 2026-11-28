@@ -1,11 +1,14 @@
 // Records raw API responses (read-only GETs) used by the offline tests.
 // Usage (from the repo root): source flagsmith/flagsmith.env && node tools/flagsmith-typed/test/record-fixtures.mjs
+//
+// two-flags.json is NOT recorded: it is hand-written test data with a second flag (checkout_buttons, no
+// experiment) next to checkout_button, to test a typo that matches ANOTHER real flag.
 import { writeFileSync } from 'node:fs';
 import { createClient } from '../src/api.mjs';
 import { fetchEnvironment } from '../src/model.mjs';
 
 const ENVIRONMENTS = {
-  'sam4': '3e3iCVV2M3ze53o2H73xDs',        // "Sam 4 - correct code": experiment on checkout_button_copy
+  'sam4': 'BLxTXWotDAhERK8GNmrbAf',        // "Sam 4 - correct code": experiment on checkout_button
   'development': 'jwcKPPmQVyrYyYUQcrHss5', // experiment on checkout_button
   'production': 'CnPZiSu2pma9Q7dfwrR5Vp',  // no experiments, no metrics
 };

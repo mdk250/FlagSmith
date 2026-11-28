@@ -6,31 +6,14 @@
   },
   "features": [
     {
-      "id": 1,
+      "id": 3,
       "name": "checkout_button",
       "type": "MULTIVARIATE",
       "initial_value": "control",
       "is_archived": false,
       "multivariate_options": [
         {
-          "id": 1,
-          "type": "unicode",
-          "string_value": "buy_now",
-          "integer_value": null,
-          "boolean_value": null,
-          "key": "buy_now"
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "name": "checkout_button_copy",
-      "type": "MULTIVARIATE",
-      "initial_value": "control",
-      "is_archived": false,
-      "multivariate_options": [
-        {
-          "id": 2,
+          "id": 3,
           "type": "unicode",
           "string_value": "buy_now",
           "integer_value": null,
@@ -52,17 +35,17 @@
   ],
   "experiments": [
     {
-      "id": 1,
+      "id": 8,
       "status": "running",
       "feature": {
-        "id": 1,
+        "id": 3,
         "name": "checkout_button",
         "type": "MULTIVARIATE",
         "initial_value": "control",
         "multivariate_options": [
           {
-            "id": 1,
-            "uuid": "01556860-a147-4429-ae8a-9c8bfada35a7",
+            "id": 3,
+            "uuid": "9e725ec4-4435-4ca1-b976-01235963d851",
             "type": "unicode",
             "integer_value": null,
             "string_value": "buy_now",
@@ -81,7 +64,7 @@
         },
         "multivariate_feature_state_values": [
           {
-            "multivariate_feature_option": 1,
+            "multivariate_feature_option": 3,
             "percentage_allocation": 50
           }
         ],

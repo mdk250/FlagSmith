@@ -7,16 +7,18 @@ import { fixture, modelOf } from './helpers.mjs';
 
 test('experiment flag gets literal values (control + variants); other flags are widened', () => {
   const m = normalize(modelOf('sam4'));
-  assert.deepEqual(m.experimentFlags, ['checkout_button_copy']);
-  assert.deepEqual(m.flags.checkout_button_copy, { kind: 'literal', values: ['buy_now', 'control'] });
-  // checkout_button exists in the project but has no experiment in this environment
-  assert.deepEqual(m.flags.checkout_button, { kind: 'widened', type: 'string' });
+  assert.deepEqual(m.experimentFlags, ['checkout_button']);
+  assert.deepEqual(m.flags.checkout_button, { kind: 'literal', values: ['buy_now', 'control'] });
   assert.deepEqual(m.events, ['checkout_completed']);
+  // checkout_buttons exists in the project but has no experiment in this environment
+  assert.deepEqual(normalize(modelOf('two-flags')).flags.checkout_buttons, { kind: 'widened', type: 'string' });
 });
 
-test('only flags with an experiment IN THIS ENVIRONMENT are experiment flags (the Sam 1 lesson)', () => {
+test('only flags with an experiment IN THIS ENVIRONMENT are experiment flags (a typo can match another real flag)', () => {
   assert.deepEqual(normalize(modelOf('development')).experimentFlags, ['checkout_button']);
-  assert.deepEqual(normalize(modelOf('sam4')).experimentFlags, ['checkout_button_copy']);
+  assert.deepEqual(normalize(modelOf('sam4')).experimentFlags, ['checkout_button']);
+  // two flags in the project, only one with an experiment here
+  assert.deepEqual(normalize(modelOf('two-flags')).experimentFlags, ['checkout_button']);
 });
 
 test('integer and boolean variants, archived flags and ended experiments', () => {
@@ -63,12 +65,12 @@ test('multiple environments: names must be valid in ALL of them', () => {
 });
 
 test('merging the same environment twice changes nothing', () => {
-  assert.deepEqual(normalize(mergeModels([modelOf('sam4'), modelOf('sam4')])).experimentFlags, ['checkout_button_copy']);
+  assert.deepEqual(normalize(mergeModels([modelOf('sam4'), modelOf('sam4')])).experimentFlags, ['checkout_button']);
 });
 
 test('output is deterministic (no timestamps, sorted)', () => {
-  const a = normalize(modelOf('sam4'));
-  const shuffled = fixture('sam4');
+  const a = normalize(modelOf('two-flags'));
+  const shuffled = fixture('two-flags');
   shuffled.features.reverse();
   const b = normalize(buildEnvironmentModel(shuffled));
   assert.equal(renderDts(a), renderDts(b));

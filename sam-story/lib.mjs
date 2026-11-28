@@ -26,7 +26,7 @@ export async function api(method, path, body) {
 export const list = (j) => (Array.isArray(j) ? j : j.results);
 
 // Names exactly as in Sam's story.
-export const FLAG = 'checkout_button_copy';
+export const FLAG = 'checkout_button';
 export const VARIANT = 'buy_now';
 export const EVENT = 'checkout_completed';
 

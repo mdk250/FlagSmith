@@ -1,36 +1,19 @@
 {
   "environment": {
-    "key": "3e3iCVV2M3ze53o2H73xDs",
+    "key": "BLxTXWotDAhERK8GNmrbAf",
     "name": "Sam 4 - correct code",
     "project": 1
   },
   "features": [
     {
-      "id": 1,
+      "id": 3,
       "name": "checkout_button",
       "type": "MULTIVARIATE",
       "initial_value": "control",
       "is_archived": false,
       "multivariate_options": [
         {
-          "id": 1,
-          "type": "unicode",
-          "string_value": "buy_now",
-          "integer_value": null,
-          "boolean_value": null,
-          "key": "buy_now"
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "name": "checkout_button_copy",
-      "type": "MULTIVARIATE",
-      "initial_value": "control",
-      "is_archived": false,
-      "multivariate_options": [
-        {
-          "id": 2,
+          "id": 3,
           "type": "unicode",
           "string_value": "buy_now",
           "integer_value": null,
@@ -42,7 +25,7 @@
   ],
   "metrics": [
     {
-      "id": 6,
+      "id": 11,
       "name": "Checkout completed",
       "definition": {
         "event": "checkout_completed",
@@ -52,17 +35,17 @@
   ],
   "experiments": [
     {
-      "id": 6,
+      "id": 12,
       "status": "running",
       "feature": {
-        "id": 2,
-        "name": "checkout_button_copy",
+        "id": 3,
+        "name": "checkout_button",
         "type": "MULTIVARIATE",
         "initial_value": "control",
         "multivariate_options": [
           {
-            "id": 2,
-            "uuid": "971966c6-b726-4aee-aaee-6570549e50f6",
+            "id": 3,
+            "uuid": "9e725ec4-4435-4ca1-b976-01235963d851",
             "type": "unicode",
             "integer_value": null,
             "string_value": "buy_now",
@@ -81,7 +64,7 @@
         },
         "multivariate_feature_state_values": [
           {
-            "multivariate_feature_option": 2,
+            "multivariate_feature_option": 3,
             "percentage_allocation": 50
           }
         ],

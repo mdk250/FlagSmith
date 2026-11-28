@@ -1,30 +1,30 @@
 {
   "sam1": {
     "env": "Sam 1 - flag name typo",
-    "envKey": "mp5cgpccYmYvBA3t65gWjh",
-    "experiment": 2,
-    "metric": 2,
+    "envKey": "XgFetN3tDbysiczMXJfgwP",
+    "experiment": 9,
+    "metric": 8,
     "warehouse": "connected"
   },
   "sam2": {
     "env": "Sam 2 - event name typo",
-    "envKey": "QWEGfRshR5eKxYAZ4xB5UC",
-    "experiment": 3,
-    "metric": 3,
+    "envKey": "R2nKPa7zerGJATgyWdDsFg",
+    "experiment": 10,
+    "metric": 9,
     "warehouse": "connected"
   },
   "sam3": {
     "env": "Sam 3 - variant value typo",
-    "envKey": "A65eGKBFnm3YqjmJCcJkua",
-    "experiment": 4,
-    "metric": 4,
+    "envKey": "3z28BTaRkpDnwzAh3Tniy2",
+    "experiment": 11,
+    "metric": 10,
     "warehouse": "connected"
   },
   "sam4": {
     "env": "Sam 4 - correct code",
-    "envKey": "3e3iCVV2M3ze53o2H73xDs",
-    "experiment": 6,
-    "metric": 6,
+    "envKey": "BLxTXWotDAhERK8GNmrbAf",
+    "experiment": 12,
+    "metric": 11,
     "warehouse": "connected"
   }
 }

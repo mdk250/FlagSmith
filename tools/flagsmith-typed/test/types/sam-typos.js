@@ -3,15 +3,15 @@
 // the unused @ts-expect-error itself fails the type check.
 import { flagsmith } from './flagsmith.gen.js';
 
-// Sam 1: flag name typo (a real flag, but without an experiment in this environment)
+// Sam 1: flag name typo (a hyphen instead of an underscore)
 // @ts-expect-error
-flagsmith.getExperimentFlag('checkout_button');
+flagsmith.getExperimentFlag('checkout-button');
 
 // Sam 2: event name typo
 // @ts-expect-error
 flagsmith.trackEvent('checkoutCompleted');
 
 // Sam 3: variant value typo
-const flag = flagsmith.getExperimentFlag('checkout_button_copy');
+const flag = flagsmith.getExperimentFlag('checkout_button');
 // @ts-expect-error
 if (flag?.value === 'buy-now') { /* never true */ }

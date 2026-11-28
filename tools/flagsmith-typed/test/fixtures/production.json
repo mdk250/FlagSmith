@@ -6,31 +6,14 @@
   },
   "features": [
     {
-      "id": 1,
+      "id": 3,
       "name": "checkout_button",
       "type": "MULTIVARIATE",
       "initial_value": "control",
       "is_archived": false,
       "multivariate_options": [
         {
-          "id": 1,
-          "type": "unicode",
-          "string_value": "buy_now",
-          "integer_value": null,
-          "boolean_value": null,
-          "key": "buy_now"
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "name": "checkout_button_copy",
-      "type": "MULTIVARIATE",
-      "initial_value": "control",
-      "is_archived": false,
-      "multivariate_options": [
-        {
-          "id": 2,
+          "id": 3,
           "type": "unicode",
           "string_value": "buy_now",
           "integer_value": null,
