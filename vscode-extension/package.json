@@ -1,0 +1,106 @@
+{
+  "name": "flagsmith-typed-vscode",
+  "displayName": "Flagsmith Typed",
+  "description": "Underlines mistyped Flagsmith experiment flag, variant and event names while you type.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "private": true,
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mdk250/FlagSmith.git",
+    "directory": "vscode-extension"
+  },
+  "type": "module",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "keywords": [
+    "flagsmith",
+    "feature flags",
+    "experiments",
+    "a/b testing"
+  ],
+  "main": "./dist/extension.cjs",
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "flagsmithTyped.connect",
+        "title": "Connect",
+        "category": "Flagsmith"
+      },
+      {
+        "command": "flagsmithTyped.refresh",
+        "title": "Refresh names",
+        "category": "Flagsmith"
+      },
+      {
+        "command": "flagsmithTyped.showNames",
+        "title": "Show valid names",
+        "category": "Flagsmith"
+      },
+      {
+        "command": "flagsmithTyped.disconnect",
+        "title": "Disconnect (forget API key)",
+        "category": "Flagsmith"
+      }
+    ],
+    "configuration": {
+      "title": "Flagsmith Typed",
+      "properties": {
+        "flagsmithTyped.apiUrl": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Flagsmith API URL. Empty: `apiUrl` from `flagsmith.json`, otherwise Flagsmith Cloud (`https://api.flagsmith.com`). Set by **Flagsmith: Connect**."
+        },
+        "flagsmithTyped.environments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "Environment key(s) your code runs in. With several, a name must be valid in **all** of them. Empty: `environment` from `flagsmith.json`. Set by **Flagsmith: Connect**."
+        },
+        "flagsmithTyped.severity": {
+          "type": "string",
+          "enum": [
+            "error",
+            "warning"
+          ],
+          "default": "error",
+          "description": "How wrong names are shown."
+        },
+        "flagsmithTyped.refreshIntervalMinutes": {
+          "type": "number",
+          "default": 5,
+          "minimum": 0,
+          "description": "How often to reload the names from Flagsmith. 0: only on start and with \"Flagsmith: Refresh names\"."
+        },
+        "flagsmithTyped.clientNamePattern": {
+          "type": "string",
+          "default": "flagsmith|^fs$|^sdk$",
+          "markdownDescription": "Regular expression (case-insensitive) for the variable holding the Flagsmith client. `trackEvent`, `getValue` and `hasFeature` are only checked on matching receivers, so other analytics libraries are left alone. `getExperimentFlag` is always checked."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "package": "node build.mjs --production && vsce package --no-dependencies --skip-license"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}

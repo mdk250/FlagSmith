@@ -29,7 +29,7 @@ const SAM_CODE = {
   sam2: (fs) => ({ flag: fs.getExperimentFlag('checkout_button'), event: 'checkoutCompleted', match: 'buy_now' }),
   // Typo 3: variant value with a hyphen instead of an underscore
   sam3: (fs) => ({ flag: fs.getExperimentFlag('checkout_button'), event: 'checkout_completed', match: 'buy-now' }),
-  // Correct code (what typed flags force you to write)
+  // Correct code
   sam4: (fs) => ({ flag: fs.getExperimentFlag('checkout_button'), event: 'checkout_completed', match: 'buy_now' }),
 };
 
