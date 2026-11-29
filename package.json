@@ -2,21 +2,9 @@
   "name": "flagsmith-ab-demo",
   "private": true,
   "type": "module",
-  "description": "A/B test demo with Flagsmith Experimentation, plus typed experiment flags (tools/flagsmith-typed).",
+  "description": "A/B test demo with Flagsmith Experimentation.",
   "scripts": {
-    "flags:gen": "node tools/flagsmith-typed/src/cli.mjs generate --out demo",
-    "flags:check": "node tools/flagsmith-typed/src/cli.mjs generate --out demo --check",
-    "typecheck": "npm run flags:check && npm run typecheck:tsc",
-    "typecheck:tsc": "tsc -p demo",
-    "lint": "eslint demo",
-    "test": "node --test \"tools/flagsmith-typed/test/*.test.mjs\"",
-    "acceptance": "node tools/flagsmith-typed/acceptance/run.mjs",
-    "flags:check:all-envs": "node tools/flagsmith-typed/src/cli.mjs generate --out demo --check -e jwcKPPmQVyrYyYUQcrHss5 -e CnPZiSu2pma9Q7dfwrR5Vp",
-    "hooks:install": "git config core.hooksPath .githooks"
-  },
-  "devDependencies": {
-    "@flagsmith/flagsmith": "12.5.0",
-    "eslint": "10.14.0",
-    "typescript": "5.9.3"
+    "demo": "node scripts/serve-demo.mjs",
+    "demo:reset": "node scripts/reset-demo-experiment.mjs"
   }
 }

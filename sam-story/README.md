@@ -1,12 +1,12 @@
 # Sam's story: tested on a local Flagsmith
 
-Tested 2026-11-28 against a local Flagsmith 2.295.2 (Docker), JS SDK `@flagsmith/flagsmith` 12.5.0, TypeScript 5.9.3.
+Tested 2026-11-28 against a local Flagsmith 2.295.2 (Docker), JS SDK `@flagsmith/flagsmith` 12.5.0.
 
 **Question:** what happens to an experiment when the developer mistypes the flag name, the event name or a
-variant value? And would generated types ("typed flags") have caught it?
+variant value?
 
 **Answer in one line:** none of the three typos caused a single error or warning at runtime. Two lost all their
-data, and one produced a confident **wrong conclusion**. Generated types flagged all three before the code ran.
+data, and one produced a confident **wrong conclusion**.
 
 ## Setup
 
@@ -33,7 +33,7 @@ To create a real effect for the experiment to find, users converted based on **t
 | Sam 3 | variant value typo | `flag.value === 'buy-now'` |
 | Sam 4 | correct code | all names right |
 
-## Results without typed flags
+## Results
 
 ### What the simulated users experienced
 
@@ -87,33 +87,6 @@ From `GET .../experiments/<id>/results/`, in `results.json`:
     and the real effect (+67%, Sam 4) is never measured.
 - **In none of the scenarios** did the SDK, the browser console or the server log an error or warning.
 
-## Results with typed flags
-
-[typed/gen-types.mjs](typed/gen-types.mjs) is a prototype of the typed-flags idea. It reads the "Sam 4"
-environment through the API and writes [typed/flagsmith.gen.d.ts](typed/flagsmith.gen.d.ts):
-
-```ts
-export interface FlagValues {
-  checkout_button: 'control' | 'buy_now';
-}
-export type ExperimentFlagName = 'checkout_button';   // flags with an experiment in THIS environment
-export type EventName = 'checkout_completed';         // from this environment's metrics
-```
-
-Sam's typo code ([typed/sam-typos.js](typed/sam-typos.js), plain JS with `// @ts-check`), checked with `npx tsc -p typed`:
-
-```
-sam-typos.js(6,43):  error TS2345: Argument of type '"checkout-button"' is not assignable to parameter of type '"checkout_button"'.
-sam-typos.js(10,22): error TS2345: Argument of type '"checkoutCompleted"' is not assignable to parameter of type '"checkout_completed"'.
-sam-typos.js(14,16): error TS2367: This comparison appears to be unintentional because the types '"control" | "buy_now" | undefined' and '"buy-now"' have no overlap.
-```
-
-That's **3 of 3 typos caught**, with exit code 2. The correct code ([typed/sam-correct.js](typed/sam-correct.js))
-passes with exit code 0. VS Code shows the same errors as red underlines while you type.
-
-The full tool, with runtime guards, `--check`, a pre-commit hook and CI, is in
-[../tools/flagsmith-typed/](../tools/flagsmith-typed/README.md).
-
 ## Other findings
 
 - **One event was stored twice.** In Sam 1, user 1's single conversion appears twice in the database, with an
@@ -135,7 +108,6 @@ node setup.mjs                             # environments, warehouse, metric, ex
 node simulate.mjs 400                      # or: node simulate.mjs 400 sam4
 # wait about a minute
 node results.mjs refresh                   # refresh is allowed once every 5 minutes per experiment
-node typed/gen-types.mjs <Sam 4 environment key> && npx tsc -p typed
 ```
 
 New users get new identifiers on each run, so rerunning adds data to the same experiments. To start clean, delete
@@ -155,6 +127,3 @@ Experiments in the dashboard (project 1):
 | `state.json` | Environment keys and experiment IDs (client-side keys, not secrets) |
 | `local-summary.json` | What each simulated user was assigned, saw and did |
 | `results.json` | Raw experiment results from Flagsmith |
-| `typed/gen-types.mjs` | Prototype type generator |
-| `typed/flagsmith.gen.d.ts`, `typed/flagsmith.gen.js` | Its output |
-| `typed/sam-typos.js`, `typed/sam-correct.js` | Code under the type check |

@@ -1,11 +1,6 @@
-// @ts-check
-// Checkout A/B test demo. Flag, variant and event names are checked against Flagsmith:
-// the types come from flagsmith.gen.d.ts (npm run flags:gen), checked with npm run typecheck.
-import { flagsmith as sdk, manifest, withExperimentGuards } from './flagsmith.gen.js';
+// Checkout A/B test demo: shows the checkout button for the visitor's variant and records the conversion.
+import flagsmith from '@flagsmith/flagsmith';
 import { FLAGSMITH_ENVIRONMENT_KEY, FLAGSMITH_API_URL, FLAGSMITH_EVENTS_URL } from './config.js';
-
-// Development-time warnings for experiment calls that would fail silently (local only).
-const flagsmith = location.hostname === 'localhost' ? withExperimentGuards(sdk, manifest) : sdk;
 
 /** @param {string} id */
 function el(id) {
@@ -36,16 +31,16 @@ await flagsmith.init({
 await flagsmith.identify(userId);
 
 // Exposure is recorded here, where the user actually sees the variation.
-const flag = flagsmith.getExperimentFlag('checkout_button');
+const flag = flagsmith.getExperimentFlag('checkout_button'); //Correct flag: checkout_button
 const variant = flag?.value ?? 'control';
 el('variant').textContent = variant;
-button.textContent = variant === 'buy_now' ? 'Buy now' : 'Proceed to checkout';
+button.textContent = variant === 'buy_now' ? 'Buy now' : 'Proceed to checkout'; //Correct variant name: buy_now
 button.disabled = false;
 
 // Conversion: the event name must match the metric exactly.
 button.onclick = async () => {
   button.disabled = true;
-  flagsmith.trackEvent('checkout_completed');
+  flagsmith.trackEvent('checkout_completed'); //Correct EventName: checkout_completed
   await flagsmith.flushEvents();
   done.textContent = 'Order placed. Thank you!';
 };

@@ -6,9 +6,7 @@
   "scripts": {
     "setup": "node setup.mjs",
     "simulate": "node simulate.mjs",
-    "results": "node results.mjs",
-    "typecheck": "tsc -p ."
+    "results": "node results.mjs"
   },
-  "dependencies": { "@flagsmith/flagsmith": "12.5.0" },
-  "devDependencies": { "typescript": "5.9.3" }
+  "dependencies": { "@flagsmith/flagsmith": "12.5.0" }
 }
